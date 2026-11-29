@@ -279,4 +279,8 @@ Live forecasts, forecast-lab (code, snapshots, counting rule), `R/`, `master`, a
 
 ## Changes
 
-(none)
+### 2026-11-29: clarifications before any Stage 1 code is written or run
+1. Baseline check (5.3.1): 0.220005 is a rounded figure. The check compares the reproduced overall full_qb Brier with the full-precision value in analysis/output/tableA_2018_2025.csv at 53499f9 (0.22000474003091722), within 1e-9.
+2. Section 5.4, first forbidden item: the k search necessarily scores seasons 2017-2024 at every k as the validation season for the next fold (see the note in 5.4). That is the only allowed scoring at other k. The audit CSV of inner curves is used only to verify each fold's argmin. It is never summed, averaged or plotted across seasons, and no pooled Brier-by-k figure is computed from it.
+3. Section 8 ties: an exactly zero difference counts as a tie and goes to the baseline. The forward-check KEEP needs overall D < 0, and QB-change D < 0 when that subgroup has at least 20 games. Stage 1 gates G1-G3 are unchanged.
+4. Section 11: the expectations were drafted by Claude Code on 2026-11-29, before any results. Noah reviewed them and left them unchanged.
