@@ -17,7 +17,7 @@
 #   Rscript analysis/stage1_backup_shrink.R
 #   (or RESULTS_PATH=~/Documents/nfl-drivers/data/cache/results.rds Rscript ...)
 
-RUN_VARIANT <- FALSE
+RUN_VARIANT <- TRUE
 
 suppressPackageStartupMessages(library(dplyr))
 source("R/features.R")     # FEATURE_GROUPS, BINARY_FEATURES
