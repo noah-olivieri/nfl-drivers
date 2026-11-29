@@ -1,0 +1,61 @@
+{
+  "prereg": "analysis/prereg-qbgap-only.md",
+  "created_utc": "2026-11-29T20:17:43Z",
+  "nfl_drivers_head": "6c3b0928dd493d0aa51419b3d9fcd027bdb13fa5",
+  "r_dir_unchanged_since_9aa3b11": true,
+  "results_rds": {
+    "path": "data/cache/results.rds",
+    "sha256": "775a32c6e681a88b3f585c140affc46985081caa13dbcadf094a65206f6cbcf0",
+    "created": "2026-10-20 18:30:39 UTC",
+    "code_sha": "9aa3b116ea905cb9661616aa75dace10ee0a7d74",
+    "code_dirty": false
+  },
+  "training": {
+    "seasons": "2010-2025",
+    "completed_games": 4363,
+    "games_by_season": {
+      "2010": 267,
+      "2011": 267,
+      "2012": 267,
+      "2013": 267,
+      "2014": 267,
+      "2015": 267,
+      "2016": 267,
+      "2017": 267,
+      "2018": 267,
+      "2019": 267,
+      "2020": 269,
+      "2021": 285,
+      "2022": 284,
+      "2023": 285,
+      "2024": 285,
+      "2025": 285
+    }
+  },
+  "models": {
+    "full_qb": ["pass_off_diff", "rush_off_diff", "pass_def_diff", "rush_def_diff", "home", "rest_diff", "home_off_bye", "away_off_bye", "home_short_week", "away_short_week", "away_travel_miles", "tz_crossed", "div_game", "primetime", "home_qb_changed", "away_qb_changed", "home_qb_backup", "away_qb_backup", "dome", "temp", "wind", "turf", "qb_adj_diff"],
+    "full_qbgap": ["pass_off_diff", "rush_off_diff", "pass_def_diff", "rush_def_diff", "home", "rest_diff", "home_off_bye", "away_off_bye", "home_short_week", "away_short_week", "away_travel_miles", "tz_crossed", "div_game", "primetime", "dome", "temp", "wind", "turf", "qb_adj_diff"],
+    "dropped_from_challenger": ["home_qb_changed", "away_qb_changed", "home_qb_backup", "away_qb_backup"]
+  },
+  "frozen": "regression coefficients (margin lm, win quasibinomial glm) and training-rows scalers only; features come from each live run's archived inputs/features.csv",
+  "fits_rds_sha256": "efc6e41569f408819566515cba746a0ce5066582fb1594b4afed000b896cd0c1",
+  "coefficients_csv_sha256": "18e6c5382a101933e68b6db6b31ecf8086fe1fc7d1f091506fbd8e09e56006ac",
+  "check_a_vs_results_2026_wk1_6": {
+    "n": 93,
+    "max_abs_diff_p": 1.11022302462516e-16,
+    "max_abs_diff_margin": 3.5527136788005e-15
+  },
+  "check_b_vs_latest_snapshot": {
+    "snapshot": "drivers_snapshots/2026-11-29/2026-11-29T16-17-29Z",
+    "forecast_lab_head": "be84e380953bbf16b55691a5ac06be8db4f70cfa",
+    "n": 6,
+    "max_abs_diff_p": 4.55191440096314e-15,
+    "max_abs_diff_margin": 4.36095604072761e-13
+  },
+  "r_version": "R version 4.5.2 (2025-10-31)",
+  "packages": {
+    "dplyr": "1.1.4",
+    "stats": "4.5.2",
+    "jsonlite": "2.0.0"
+  }
+}

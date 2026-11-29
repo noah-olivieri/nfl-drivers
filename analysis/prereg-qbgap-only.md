@@ -60,7 +60,7 @@ Pushback on all three: none of them touches the +0.0080 gap in games where both 
 
   `config/kickoffs.json` at `be84e38` lists 93 regular-season games from week 13. With about 13 postseason games, the expected size is about 106 if no snapshot is missed.
 - **Same games, same inputs:** both models predict from the same archived `features.csv` row, which forecast-lab's bot commits to `main` before kickoff. That row uses the projected starters as of the snapshot, as in live use. Games excluded by any condition above are dropped for both models, and counted and listed.
-- **Frozen fits:** before the first held-out kickoff, both models are fit once on all completed 2010-2025 games in `features_ridge` from `data/cache/results.rds`, the same training seasons the live 2026 run uses. The fits are saved under `analysis/forward_qbgap/` with the sha256 of `results.rds` and committed in the freeze commit. No refit, tuning or code change happens during the window.
+- **Frozen coefficients, weekly-updating inputs:** before the first held-out kickoff, both models' regression coefficients (margin linear model, win GLM) and their training-rows scalers are fit once on all completed 2010-2025 games in `features_ridge` from `data/cache/results.rds`, the same training seasons the live 2026 run uses. The fits are saved under `analysis/forward_qbgap/` with the sha256 of `results.rds` and committed in the freeze commit. Only these coefficients and scalers are frozen. Team ratings, QB ratings, the team QB mix and every other feature keep updating weekly from new games exactly as the live `full_qb` does, because both models read the feature row that each live run computes and archives (`inputs/features.csv`). The challenger reads the same row minus four columns, so both models follow the same weekly update rules by construction. This matches live behavior: the live 2026 walk-forward also trains only on 2010-2025, so its coefficients don't change from week to week unless historical data are revised. Freezing them removes that possible drift for both models alike, and the integrity check below measures it. No coefficient refit, tuning or code change happens during the window.
 - **Integrity check:** the recomputed baseline probability is compared with the logged `p_home` in each snapshot's `predictions.csv`, and the agreement is reported (max and median absolute difference). Both arms are scored from the recomputed values, so the two arms share one pipeline. If the median difference exceeds 0.005, that's reported as a live-pipeline drift, but the rule in section 8 is still applied to the recomputed values.
 - **No interim looks:** the challenger isn't scored until the last held-out game settles (Super Bowl LXI, February 2027).
 - **Minimum size:** if fewer than 80 held-out games qualify, the window continues into 2027. Both arms are refit on 2010-2026 and frozen again before 2027 week 1, and games are added in kickoff order until 80 qualify.
@@ -92,7 +92,6 @@ Otherwise **reject**: `full_qb` stays as it is. Ties go to the baseline. A "keep
 
 ## 10. Expectations (written before any results)
 
-Claude's: overall D close to 0 (within ±0.002), QB-change games slightly negative. Noah adds his own guesses here before the freeze commit, or leaves this line as the only one.
 
 ## 11. What this does not touch
 
