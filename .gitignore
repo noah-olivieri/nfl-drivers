@@ -3,3 +3,5 @@ data/cache/
 .RData
 *_files/
 report.html
+
+.DS_Store
