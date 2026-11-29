@@ -44,10 +44,25 @@ prior <- feat |>
 
 # Closing moneyline (nflverse; book and exact time not recorded, treated as closing),
 # devigged by normalisation. Win probability only.
+# Its margin is implied by inverting the same win ~ spread logistic that the repo's
+# spread benchmark fits on prior seasons (R/validate.R spread_benchmark()), refit per
+# test season on 2010..Y-1.
+implied_margin <- function(p, season) {
+  out <- rep(NA_real_, length(p))
+  for (y in unique(season)) {
+    tr <- feat[feat$season >= 2010 & feat$season < y & !is.na(feat$spread) & !is.na(feat$win), ]
+    if (nrow(tr) == 0) next
+    b <- coef(suppressWarnings(stats::glm(win ~ spread, data = tr, family = stats::quasibinomial())))
+    i <- season == y
+    out[i] <- (qlogis(p[i]) - b[[1]]) / b[[2]]
+  }
+  out
+}
 ml <- feat |>
   left_join(gi, by = "game_id") |>
   transmute(model = "closing_moneyline", game_id, season, week, margin, win,
-            pred_margin = NA_real_, pred_win = devig_home(home_moneyline, away_moneyline))
+            pred_win = devig_home(home_moneyline, away_moneyline)) |>
+  mutate(pred_margin = implied_margin(pred_win, season), .before = pred_win)
 
 # Elo and QB-001 (forecast-lab research run; 2006-2023 only, 2024-25 is its holdout).
 qb1 <- load_qb001()
@@ -91,7 +106,7 @@ cutoffs <- tribble(
   "market", "full + closing spread",
   "market_qb", "full_qb + closing spread",
   "closing_spread", "closing spread as margin; logistic(spread) fit on prior seasons for win prob",
-  "closing_moneyline", "nflverse closing moneyline, devigged; time and book not recorded",
+  "closing_moneyline", "nflverse closing moneyline, devigged; time and book not recorded; margin implied via prior-season logistic(spread)",
   "prior_games", "home-win rate and mean home margin over all 2010+ games dated before this game",
   "full_rolling", "full with 8-game rolling EPA instead of ridge ratings",
   "full_qb_rolling", "full_qb with rolling QB ratings",

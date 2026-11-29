@@ -30,7 +30,7 @@ The model's main weakness is a steady gap to the closing line: on 2,227 walk-for
 
 | Model | Games | Margin MAE | Brier | Log loss | Cutoff / information used |
 |---|---|---|---|---|---|
-| closing moneyline (devigged) | 2,227 | n/a | 0.2101 | 0.6095 | closing price (time and book not recorded) |
+| closing moneyline (devigged) | 2,227 | 9.84* | 0.2101 | 0.6095 | closing price (time and book not recorded) |
 | closing spread (`spread_only`) | 2,227 | 9.83 | 0.2100 | 0.6091 | closing spread; logistic fit on prior seasons |
 | market | 2,227 | 9.89 | 0.2114 | 0.6119 | full + closing spread |
 | market_qb | 2,227 | 9.90 | 0.2115 | 0.6121 | full_qb + closing spread |
@@ -41,7 +41,7 @@ The model's main weakness is a steady gap to the closing line: on 2,227 walk-for
 | base | 2,227 | 11.02 | 0.2481 | 0.6911 | home flag; fit on prior seasons |
 | prior-games baseline | 2,227 | 11.02 | 0.2476 | 0.6902 | home-win rate and mean home margin over all 2010+ games before the game date |
 
-The market's implied win probability carries the same information as the spread: closing moneyline minus closing spread is −0.0001 Brier (CI −0.0009 to +0.0007). The spread has to be turned into a probability (here, a logistic fit on prior seasons), while the moneyline already is one after devigging. A spread also gives a margin, which a moneyline can't. In this sample the conversion costs nothing.
+The market's implied win probability carries the same information as the spread: closing moneyline minus closing spread is −0.0001 Brier (CI −0.0009 to +0.0007). The spread has to be turned into a probability (here, a logistic fit on prior seasons), while the moneyline already is one after devigging. A moneyline gives no margin directly. \*The 9.84 in Table A is the margin it implies when that same prior-season logistic is inverted, so it is derived, not quoted; the closing spread's 9.83 is the directly quoted margin. In this sample the conversion costs nothing either way.
 
 Elo and QB-001 have comparable historical predictions only for 2006-2023, from forecast-lab's run `qb001-backup-flag-v1/games.jsonl`. forecast-lab's 2024-2025 holdout is unopened and I didn't replay it. Before using the file, I checked that it reproduces the QB-001 report's 2015-2023 Brier (0.223733 and 0.222079). Common sample, 2018-2023: 1,657 of 1,657 games, none dropped (`tableA_common_2018_2023.csv`).
 
@@ -67,7 +67,7 @@ Paired season-week block bootstrap, 2,000 draws, seed 1. It uses the same draw m
 | market → market_qb | 2,227 | +0.0001 (−0.0003, +0.0005) | +0.0002 (−0.0008, +0.0011) | +0.011 (−0.004, +0.028) |
 | Elo → QB-001 (2018-23) | 1,657 | −0.0020 (−0.0037, −0.0004) | −0.0047 (−0.0086, −0.0008) | n/a |
 | QB-001 → full_qb (2018-23) | 1,657 | −0.0025 (−0.0063, +0.0015) | −0.0062 (−0.0151, +0.0030) | n/a |
-| closing moneyline → full_qb | 2,227 | +0.0099 (+0.0065, +0.0133) | +0.0223 (+0.0144, +0.0299) | n/a |
+| closing moneyline → full_qb | 2,227 | +0.0099 (+0.0065, +0.0133) | +0.0223 (+0.0144, +0.0299) | +0.361 (+0.254, +0.471)* |
 | closing moneyline → QB-001 (2018-23) | 1,657 | +0.0120 (+0.0081, +0.0158) | +0.0274 (+0.0186, +0.0363) | n/a |
 | closing spread → market | 2,227 | +0.0014 (−0.0002, +0.0029) | +0.0028 (−0.0007, +0.0063) | +0.063 (+0.008, +0.113) |
 | base → full | 2,227 | −0.0262 (−0.0328, −0.0197) | −0.0551 (−0.0696, −0.0408) | −0.778 (−0.985, −0.582) |
@@ -142,7 +142,7 @@ nfl-drivers minus Kalshi: +0.0152 (CI −0.0102, +0.0361). On the 70 games in bo
 
 Checking the early-November figures (`live_verify_57.csv`). Taking the first 57 settled games by kickoff (through `2026_09_JAX_BAL`, Thursday 2026-11-05):
 
-| | Elo | Kalshi | Polymarket |
+| Sample | Elo | Kalshi | Polymarket |
 |---|---|---|---|
 | Each series on its own games | 0.2327 (57 games) | 0.2183 (57) | 0.2080 (53) |
 | The 53 games with a Polymarket quote | 0.2281 | 0.2088 | 0.2080 |

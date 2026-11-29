@@ -1,5 +1,5 @@
 model,n_games,n_ties,mae,rmse,brier,log_loss,accuracy,inputs_and_cutoff
-closing_moneyline,2227,8,NA,NA,0.21010035333669036,0.6094649830704176,0.6638125281658405,"nflverse closing moneyline, devigged; time and book not recorded"
+closing_moneyline,2227,8,9.835094891206827,12.749325525388343,0.21010035333669036,0.6094649830704176,0.6638125281658405,"nflverse closing moneyline, devigged; time and book not recorded; margin implied via prior-season logistic(spread)"
 closing_spread,2227,8,9.828693309384821,12.75172668516213,0.21003185472431485,0.6091084843232377,0.662009914375845,closing spread as margin; logistic(spread) fit on prior seasons for win prob
 market,2227,8,9.891233321265942,12.791363203153303,0.21142341273427678,0.6119297752074475,0.6633618747183416,full + closing spread
 market_qb,2227,8,9.902603987111064,12.798479023703248,0.21151267049692063,0.6121265709481571,0.6624605678233438,full_qb + closing spread

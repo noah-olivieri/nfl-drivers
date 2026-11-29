@@ -7,7 +7,7 @@ Table A (2018-2025)
 # A tibble: 10 × 8
    model             n_games n_ties   mae  rmse brier log_loss accuracy
    <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
- 1 closing_moneyline    2227      8 NA     NA   0.210    0.609    0.664
+ 1 closing_moneyline    2227      8  9.84  12.7 0.210    0.609    0.664
  2 closing_spread       2227      8  9.83  12.8 0.210    0.609    0.662
  3 market               2227      8  9.89  12.8 0.211    0.612    0.663
  4 market_qb            2227      8  9.90  12.8 0.212    0.612    0.662
@@ -22,7 +22,7 @@ Table A common 2018-2023
 # A tibble: 12 × 8
    model             n_games n_ties   mae  rmse brier log_loss accuracy
    <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
- 1 closing_moneyline    1657      7 NA     NA   0.212    0.613    0.657
+ 1 closing_moneyline    1657      7  9.88  12.8 0.212    0.613    0.657
  2 closing_spread       1657      7  9.88  12.8 0.211    0.613    0.655
  3 market               1657      7  9.95  12.9 0.213    0.616    0.658
  4 market_qb            1657      7  9.97  12.9 0.213    0.616    0.658
@@ -41,8 +41,8 @@ By game type
    <chr>             <chr>      <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
  1 base              playoffs     100      0 10.3   13.0 0.242    0.678    0.61 
  2 base              regular     2127      8 11.1   14.3 0.248    0.692    0.540
- 3 closing_moneyline playoffs     100      0 NA     NA   0.213    0.613    0.62 
- 4 closing_moneyline regular     2127      8 NA     NA   0.210    0.609    0.666
+ 3 closing_moneyline playoffs     100      0  9.45  12.3 0.213    0.613    0.62 
+ 4 closing_moneyline regular     2127      8  9.85  12.8 0.210    0.609    0.666
  5 closing_spread    playoffs     100      0  9.50  12.3 0.215    0.616    0.62 
  6 closing_spread    regular     2127      8  9.84  12.8 0.210    0.609    0.664
  7 full              playoffs     100      0  9.56  12.4 0.220    0.629    0.66 
@@ -68,8 +68,8 @@ Paired
  2 market            market_qb      2018-2025           2227  0.0000893 -0.000326    0.000484  0.000197 -0.000757  0.00112   0.0114  -0.00430  0.0277   0.00712   -0.0102   0.0241 
  3 closing_spread    market         2018-2025           2227  0.00139   -0.000156    0.00293   0.00282  -0.000670  0.00629   0.0625   0.00816  0.113    0.0396    -0.0189   0.0956 
  4 closing_spread    market_qb      2018-2025           2227  0.00148   -0.0000789   0.00309   0.00302  -0.000655  0.00665   0.0739   0.0156   0.128    0.0468    -0.0166   0.109  
- 5 closing_moneyline closing_spread 2018-2025           2227 -0.0000685 -0.000863    0.000719 -0.000356 -0.00233   0.00165  NA       NA       NA       NA         NA       NA      
- 6 closing_moneyline full_qb        2018-2025           2227  0.00990    0.00651     0.0133    0.0223    0.0144    0.0299   NA       NA       NA       NA         NA       NA      
+ 5 closing_moneyline closing_spread 2018-2025           2227 -0.0000685 -0.000863    0.000719 -0.000356 -0.00233   0.00165  -0.00640 -0.0324   0.0208   0.00240   -0.0284   0.0340 
+ 6 closing_moneyline full_qb        2018-2025           2227  0.00990    0.00651     0.0133    0.0223    0.0144    0.0299    0.361    0.254    0.471    0.360      0.236    0.478  
  7 base              full           2018-2025           2227 -0.0262    -0.0328     -0.0197   -0.0551   -0.0696   -0.0408   -0.778   -0.985   -0.582   -1.10      -1.33    -0.875  
  8 prior_games       base           2018-2025           2227  0.000458  -0.000505    0.00144   0.000939 -0.00102   0.00293   0.00227 -0.0239   0.0277   0.00979   -0.0148   0.0351 
  9 full_qb           market_qb      2018-2025           2227 -0.00849   -0.0113     -0.00564  -0.0197   -0.0261   -0.0132   -0.294   -0.397   -0.193   -0.310     -0.417   -0.202  
@@ -135,12 +135,12 @@ By QB change
  4 market            market_qb QB-change games     950  0.000263   -0.000610   0.00109   0.000647 -0.00139   0.00267   0.0233  -0.0106   0.0566
  5 market            market_qb other games        1277 -0.0000397  -0.000352   0.000279 -0.000138 -0.000833  0.000600  0.00252 -0.00935  0.0139
  6 market            market_qb backup start        857  0.000291   -0.000642   0.00111   0.000681 -0.00148   0.00265   0.0254  -0.0117   0.0623
- 7 closing_moneyline full_qb   QB-change games     950  0.0124      0.00717    0.0176    0.0297    0.0177    0.0418   NA       NA       NA     
- 8 closing_moneyline full_qb   other games        1277  0.00801     0.00351    0.0123    0.0168    0.00727   0.0263   NA       NA       NA     
- 9 closing_moneyline full_qb   backup start        857  0.0129      0.00730    0.0182    0.0304    0.0177    0.0429   NA       NA       NA     
-10 closing_moneyline full      QB-change games     950  0.0161      0.0101     0.0220    0.0378    0.0240    0.0508   NA       NA       NA     
-11 closing_moneyline full      other games        1277  0.00861     0.00418    0.0129    0.0182    0.00864   0.0275   NA       NA       NA     
-12 closing_moneyline full      backup start        857  0.0168      0.0104     0.0233    0.0393    0.0246    0.0536   NA       NA       NA     
+ 7 closing_moneyline full_qb   QB-change games     950  0.0124      0.00717    0.0176    0.0297    0.0177    0.0418    0.515    0.320    0.704 
+ 8 closing_moneyline full_qb   other games        1277  0.00801     0.00351    0.0123    0.0168    0.00727   0.0263    0.247    0.113    0.381 
+ 9 closing_moneyline full_qb   backup start        857  0.0129      0.00730    0.0182    0.0304    0.0177    0.0429    0.539    0.335    0.740 
+10 closing_moneyline full      QB-change games     950  0.0161      0.0101     0.0220    0.0378    0.0240    0.0508    0.597    0.396    0.785 
+11 closing_moneyline full      other games        1277  0.00861     0.00418    0.0129    0.0182    0.00864   0.0275    0.272    0.138    0.404 
+12 closing_moneyline full      backup start        857  0.0168      0.0104     0.0233    0.0393    0.0246    0.0536    0.625    0.415    0.835 
 13 elo               qb001     QB-change games     696 -0.00496    -0.00899   -0.000899 -0.0115   -0.0207   -0.00203  NA       NA       NA     
 14 elo               qb001     other games         961  0.0000872   0          0.000270  0.000185  0         0.000574 NA       NA       NA     
 
@@ -149,7 +149,7 @@ By QB change
    model             n_games n_ties   mae  rmse brier log_loss accuracy
    <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
  1 base                   93      1  9.72  12.4 0.246    0.691    0.543
- 2 closing_moneyline      93      1 NA     NA   0.231    0.662    0.620
+ 2 closing_moneyline      93      1  9.33  11.8 0.231    0.662    0.620
  3 closing_spread         93      1  9.31  11.8 0.231    0.662    0.630
  4 full                   93      1  9.93  12.4 0.239    0.677    0.620
  5 full_qb                93      1  9.74  12.3 0.231    0.659    0.641
