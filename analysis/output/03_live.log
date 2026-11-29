@@ -1,0 +1,117 @@
+forecast-lab checkout: /private/tmp/claude-501/-Users-noaholivieri-Documents-nfl-drivers/9e8b1ac2-4a1e-4f0f-867d-261229808d3f/scratchpad/fl at be84e380953bbf16b55691a5ac06be8db4f70cfa 
+yes_team == home_team for settled rows: 1 
+Games with >1 forecast file: 0 
+Eligible settled games: 103  with Elo forecast: 103  MISSED: 0 
+
+T-24h settled games per series (unmatched):
+# A tibble: 4 × 2
+  series                 n
+  <chr>              <int>
+1 elo                  103
+2 home_rate            103
+3 kalshi_mid_t24       103
+4 polymarket_mid_t24    96
+Settled games with no Polymarket T-24h row: 2026_05_BUF_LA 2026_06_ARI_LA 2026_07_LA_LV 2026_08_LAC_LA 2026_09_LA_WAS 2026_10_LA_ARI 2026_12_GB_LA 
+drivers snapshots: rows 82  status: ok 82 
+drivers: games with a counting snapshot: 81  settled: 75 
+Projected-vs-actual starter mismatches (team-games): 5 of 150  (actual from drivers_snapshots/2026-11-29/2026-11-29T16-17-29Z/inputs/schedules_2026.rds )
+
+Table B, T-24h matched
+# A tibble: 4 × 9
+  series             n_games n_ties brier log_loss first_kickoff       last_kickoff        median_horizon_h max_snapshot_age_min
+  <chr>                <int>  <int> <dbl>    <dbl> <dttm>              <dttm>                         <dbl>                <dbl>
+1 elo                     96      1 0.216    0.620 2026-10-09 00:15:00 2026-11-27 20:00:00             24.0                 2.65
+2 home_rate               96      1 0.251    0.701 2026-10-09 00:15:00 2026-11-27 20:00:00             24.0                 2.65
+3 kalshi_mid_t24          96      1 0.200    0.591 2026-10-09 00:15:00 2026-11-27 20:00:00             24.0                 2.65
+4 polymarket_mid_t24      96      1 0.200    0.591 2026-10-09 00:15:00 2026-11-27 20:00:00             24.0                 2.65
+
+Table B, T-3h nfl-drivers matched
+# A tibble: 3 × 9
+  series                 n_games n_ties brier log_loss first_kickoff       last_kickoff        median_horizon_h max_snapshot_age_min
+  <chr>                    <int>  <int> <dbl>    <dbl> <dttm>              <dttm>                         <dbl>                <dbl>
+1 kalshi_mid_t3               75      0 0.184    0.549 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0.0333
+2 nfl_drivers_full_qb_t3      75      0 0.199    0.583 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0     
+3 polymarket_mid_t3           75      0 0.184    0.550 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0.0333
+
+Overlap
+# A tibble: 7 × 9
+  series                 n_games n_ties brier log_loss first_kickoff       last_kickoff        median_horizon_h max_snapshot_age_min
+  <chr>                    <int>  <int> <dbl>    <dbl> <dttm>              <dttm>                         <dbl>                <dbl>
+1 elo                         70      0 0.206    0.592 2026-10-20 00:15:00 2026-11-27 20:00:00            24.0                0.45  
+2 home_rate                   70      0 0.250    0.694 2026-10-20 00:15:00 2026-11-27 20:00:00            24.0                0.45  
+3 kalshi_mid_t24              70      0 0.192    0.566 2026-10-20 00:15:00 2026-11-27 20:00:00            24.0                0.45  
+4 polymarket_mid_t24          70      0 0.191    0.565 2026-10-20 00:15:00 2026-11-27 20:00:00            24.0                0.45  
+5 kalshi_mid_t3               70      0 0.189    0.560 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0.0333
+6 nfl_drivers_full_qb_t3      70      0 0.207    0.600 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0     
+7 polymarket_mid_t3           70      0 0.189    0.560 2026-10-20 00:15:00 2026-11-27 20:00:00             1.67               0.0333
+
+Paired
+# A tibble: 5 × 6
+  a                  b                          n d_brier       lo     hi
+  <chr>              <chr>                  <int>   <dbl>    <dbl>  <dbl>
+1 kalshi_mid_t24     elo                       96  0.0153 -0.00362 0.0323
+2 polymarket_mid_t24 elo                       96  0.0156 -0.00303 0.0327
+3 kalshi_mid_t24     home_rate                 96  0.0510  0.0167  0.0852
+4 kalshi_mid_t3      nfl_drivers_full_qb_t3    75  0.0152 -0.0102  0.0361
+5 polymarket_mid_t3  nfl_drivers_full_qb_t3    75  0.0150 -0.0110  0.0359
+
+At 57 (unmatched, per series)
+# A tibble: 4 × 5
+  series                 k kickoff             game_id         cum_brier
+  <chr>              <int> <dttm>              <chr>               <dbl>
+1 elo                   57 2026-11-06 01:15:00 2026_09_JAX_BAL     0.233
+2 home_rate             57 2026-11-06 01:15:00 2026_09_JAX_BAL     0.254
+3 kalshi_mid_t24        57 2026-11-06 01:15:00 2026_09_JAX_BAL     0.218
+4 polymarket_mid_t24    57 2026-11-08 18:00:00 2026_09_DEN_CAR     0.204
+
+At 57 (matched)
+# A tibble: 4 × 5
+  series                 k kickoff             game_id         cum_brier
+  <chr>              <int> <dttm>              <chr>               <dbl>
+1 elo                   57 2026-11-08 18:00:00 2026_09_DEN_CAR     0.225
+2 home_rate             57 2026-11-08 18:00:00 2026_09_DEN_CAR     0.253
+3 kalshi_mid_t24        57 2026-11-08 18:00:00 2026_09_DEN_CAR     0.204
+4 polymarket_mid_t24    57 2026-11-08 18:00:00 2026_09_DEN_CAR     0.204
+
+Settled-by-date scan (matched T-24h)
+# A tibble: 17 × 9
+   settled_by n_elo n_home_rate n_kalshi_mid_t24 n_polymarket_mid_t24 brier_elo brier_home_rate brier_kalshi_mid_t24 brier_polymarket_mid_t24
+   <date>     <int>       <int>            <int>                <int>     <dbl>           <dbl>                <dbl>                    <dbl>
+ 1 2026-10-27    39          39               39                   39     0.243           0.257                0.221                    0.220
+ 2 2026-10-28    39          39               39                   39     0.243           0.257                0.221                    0.220
+ 3 2026-10-29    39          39               39                   39     0.243           0.257                0.221                    0.220
+ 4 2026-10-30    40          40               40                   40     0.239           0.256                0.218                    0.217
+ 5 2026-10-31    40          40               40                   40     0.239           0.256                0.218                    0.217
+ 6 2026-11-01    40          40               40                   40     0.239           0.256                0.218                    0.217
+ 7 2026-11-02    51          51               51                   51     0.224           0.249                0.209                    0.208
+ 8 2026-11-03    52          52               52                   52     0.229           0.250                0.212                    0.211
+ 9 2026-11-04    52          52               52                   52     0.229           0.250                0.212                    0.211
+10 2026-11-05    52          52               52                   52     0.229           0.250                0.212                    0.211
+11 2026-11-06    53          53               53                   53     0.228           0.252                0.209                    0.208
+12 2026-11-07    53          53               53                   53     0.228           0.252                0.209                    0.208
+13 2026-11-08    53          53               53                   53     0.228           0.252                0.209                    0.208
+14 2026-11-09    65          65               65                   65     0.215           0.253                0.193                    0.192
+15 2026-11-10    66          66               66                   66     0.216           0.254                0.192                    0.192
+16 2026-11-11    66          66               66                   66     0.216           0.254                0.192                    0.192
+17 2026-11-12    66          66               66                   66     0.216           0.254                0.192                    0.192
+
+Missed
+[1] game_id kickoff
+<0 rows> (or 0-length row.names)
+
+QB mismatches
+# A tibble: 5 × 8
+  game_id         created             home_qb_projected act_home       away_qb_projected act_away        home_ok away_ok
+  <chr>           <dttm>              <chr>             <chr>          <chr>             <chr>           <lgl>   <lgl>  
+1 2026_07_TB_CAR  2026-10-25 15:25:08 Bryce Young       Bryce Young    Jalon Daniels     Baker Mayfield  TRUE    FALSE  
+2 2026_08_PHI_WAS 2026-11-01 23:46:59 Jayden Daniels    Jayden Daniels Jalen Hurts       Tanner McKee    TRUE    FALSE  
+3 2026_09_BUF_MIN 2026-11-09 23:34:47 Kyler Murray      Carson Wentz   Josh Allen        Josh Allen      FALSE   TRUE   
+4 2026_10_MIA_IND 2026-11-15 16:14:02 Daniel Jones      Daniel Jones   Malik Willis      Kyle McCord     TRUE    FALSE  
+5 2026_11_BAL_CAR 2026-11-22 16:16:56 Bryce Young       Bryce Young    Tyler Huntley     Jacoby Brissett TRUE    FALSE  
+
+Live gap vs Kalshi by projected-starter accuracy
+# A tibble: 2 × 6
+  projection                   n kalshi_mid_t3 nfl_drivers_full_qb_t3 polymarket_mid_t3 contribution_to_gap_vs_kalshi
+  <chr>                    <int>         <dbl>                  <dbl>             <dbl>                         <dbl>
+1 projected starter wrong      5         0.173                  0.232             0.174                       0.00388
+2 projected starters right    70         0.184                  0.197             0.185                       0.0113 

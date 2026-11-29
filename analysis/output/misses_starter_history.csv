@@ -1,0 +1,37 @@
+game_id,side,team,starter,prev8_starts
+2020_13_NE_LAC,home,LAC,Justin Herbert,Justin Herbert 8
+2020_13_NE_LAC,away,NE,Cam Newton,Cam Newton 7; Brian Hoyer 1
+2019_01_BAL_MIA,home,MIA,Ryan Fitzpatrick,Ryan Tannehill 6; Brock Osweiler 2
+2019_01_BAL_MIA,away,BAL,Lamar Jackson,Lamar Jackson 8
+2021_01_GB_NO,home,NO,Jameis Winston,Drew Brees 5; Taysom Hill 3
+2021_01_GB_NO,away,GB,Aaron Rodgers,Aaron Rodgers 8
+2023_03_DEN_MIA,home,MIA,Tua Tagovailoa,Tua Tagovailoa 5; Skylar Thompson 2; Teddy Bridgewater 1
+2023_03_DEN_MIA,away,DEN,Russell Wilson,Russell Wilson 7; Brett Rypien 1
+2023_15_LAC_LV,home,LV,Aidan O'Connell,Aidan O'Connell 5; Jimmy Garoppolo 2; Brian Hoyer 1
+2023_15_LAC_LV,away,LAC,Easton Stick,Justin Herbert 8
+2018_01_NYJ_DET,home,DET,Matthew Stafford,Matthew Stafford 8
+2018_01_NYJ_DET,away,NYJ,Sam Darnold,Josh McCown 5; Bryce Petty 3
+2022_11_DAL_MIN,home,MIN,Kirk Cousins,Kirk Cousins 8
+2022_11_DAL_MIN,away,DAL,Dak Prescott,Cooper Rush 5; Dak Prescott 3
+2022_16_DEN_LA,home,LA,Baker Mayfield,Matthew Stafford 3; Baker Mayfield 2; John Wolford 2; Bryce Perkins 1
+2022_16_DEN_LA,away,DEN,Russell Wilson,Russell Wilson 6; Brett Rypien 2
+2021_08_PHI_DET,home,DET,Jared Goff,Jared Goff 7; Matthew Stafford 1
+2021_08_PHI_DET,away,PHI,Jalen Hurts,Jalen Hurts 8
+2018_10_BUF_NYJ,home,NYJ,Josh McCown,Sam Darnold 8
+2018_10_BUF_NYJ,away,BUF,Matt Barkley,Josh Allen 5; Derek Anderson 2; Nathan Peterman 1
+2025_09_MIN_DET,home,DET,Jared Goff,Jared Goff 8
+2025_09_MIN_DET,away,MIN,J.J. McCarthy,Carson Wentz 5; J.J. McCarthy 2; Sam Darnold 1
+2018_03_BUF_MIN,home,MIN,Kirk Cousins,Case Keenum 6; Kirk Cousins 2
+2018_03_BUF_MIN,away,BUF,Josh Allen,Tyrod Taylor 5; Nathan Peterman 2; Josh Allen 1
+2023_06_SF_CLE,home,CLE,Phillip Walker,Deshaun Watson 7; Dorian Thompson-Robinson 1
+2023_06_SF_CLE,away,SF,Brock Purdy,Brock Purdy 8
+2025_09_CAR_GB,home,GB,Jordan Love,Jordan Love 8
+2025_09_CAR_GB,away,CAR,Bryce Young,Bryce Young 8
+2024_08_BAL_CLE,home,CLE,Jameis Winston,Deshaun Watson 7; Joe Flacco 1
+2024_08_BAL_CLE,away,BAL,Lamar Jackson,Lamar Jackson 8
+2019_05_IND_KC,home,KC,Patrick Mahomes,Patrick Mahomes 8
+2019_05_IND_KC,away,IND,Jacoby Brissett,Andrew Luck 4; Jacoby Brissett 4
+2020_15_NYJ_LA,home,LA,Jared Goff,Jared Goff 8
+2020_15_NYJ_LA,away,NYJ,Sam Darnold,Sam Darnold 5; Joe Flacco 3
+2019_13_WAS_CAR,home,CAR,Kyle Allen,Kyle Allen 6; Cam Newton 2
+2019_13_WAS_CAR,away,WAS,Dwayne Haskins,Case Keenum 4; Dwayne Haskins 3; Colt McCoy 1

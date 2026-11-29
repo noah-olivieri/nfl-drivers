@@ -1,0 +1,138 @@
+
+Top-10 margin misses
+# A tibble: 10 × 14
+   game_id         kickoff_et          away_qb_name   home_qb_name     away_qb_backup home_qb_backup pred_margin_full_qb spread pred_margin_market_qb margin   err model_minus_spread home_games_before away_games_before
+   <chr>           <chr>               <chr>          <chr>                     <dbl>          <dbl>               <dbl>  <dbl>                 <dbl>  <int> <dbl>              <dbl>             <int>             <int>
+ 1 2020_13_NE_LAC  2020-12-06 16:25 ET Cam Newton     Justin Herbert                0              0               5.30     2.5                2.97      -45 -50.3              2.80                 11                11
+ 2 2019_01_BAL_MIA 2019-09-08 13:00 ET Lamar Jackson  Ryan Fitzpatrick              0              1              -3.98    -7                 -5.84      -49 -45.0              3.02                  0                 0
+ 3 2021_01_GB_NO   2021-09-12 16:25 ET Aaron Rodgers  Jameis Winston                0              1              -7.76    -4                 -6.83       35  42.8             -3.76                  0                 0
+ 4 2023_03_DEN_MIA 2023-09-24 13:00 ET Russell Wilson Tua Tagovailoa                0              0               8.11     6                  4.98       50  41.9              2.11                  2                 2
+ 5 2023_15_LAC_LV  2023-12-14 20:15 ET Easton Stick   Aidan O'Connell               1              0               0.909    3                  1.09       42  41.1             -2.09                 13                13
+ 6 2018_01_NYJ_DET 2018-09-10 19:10 ET Sam Darnold    Matthew Stafford              1              0              10.1      7                 10.0       -31 -41.1              3.07                  0                 0
+ 7 2022_11_DAL_MIN 2022-11-20 16:25 ET Dak Prescott   Kirk Cousins                  1              0               3.26    -1.5                0.0110    -37 -40.3              4.76                  9                 9
+ 8 2022_16_DEN_LA  2022-12-25 16:30 ET Russell Wilson Baker Mayfield                0              1              -2.43    -3                 -4.00       37  39.4              0.573                14                14
+ 9 2021_08_PHI_DET 2021-10-31 13:00 ET Jalen Hurts    Jared Goff                    0              0               1.05    -3                 -1.94      -38 -39.1              4.05                  7                 7
+10 2018_10_BUF_NYJ 2018-11-11 13:00 ET Matt Barkley   Josh McCown                   1              1               8.04     6.5                8.23      -31 -39.0              1.54                  9                 9
+
+Confident wrong
+# A tibble: 8 × 13
+  game_id         kickoff_et          away_qb_name    home_qb_name    away_qb_backup home_qb_backup qb_adj_diff pred_win_full_qb pred_win_closing_moneyline pred_win_qb001 spread margin model_minus_spread
+  <chr>           <chr>               <chr>           <chr>                    <dbl>          <dbl>       <dbl>            <dbl>                      <dbl>          <dbl>  <dbl>  <int>              <dbl>
+1 2025_09_MIN_DET 2025-11-02 13:00 ET J.J. McCarthy   Jared Goff                   1              0     0.265             0.939                       0.812         NA        9.5     -3             8.89  
+2 2018_03_BUF_MIN 2018-09-23 13:00 ET Josh Allen      Kirk Cousins                 1              1     0.0874            0.905                       0.893          0.788   16.5    -21            -0.0133
+3 2023_06_SF_CLE  2023-10-15 13:00 ET Brock Purdy     Phillip Walker               0              1    -0.152             0.0980                      0.209          0.253   -9.5      2            -6.53  
+4 2025_09_CAR_GB  2025-11-02 13:00 ET Bryce Young     Jordan Love                  0              0     0.00932           0.889                       0.872         NA       12.5     -3             2.55  
+5 2024_08_BAL_CLE 2024-10-27 13:00 ET Lamar Jackson   Jameis Winston               0              1     0.0407            0.112                       0.24          NA       -7.5      5            -7.01  
+6 2019_05_IND_KC  2019-10-06 20:20 ET Jacoby Brissett Patrick Mahomes              0              0     0.0313            0.886                       0.809          0.757   10.5     -6             4.74  
+7 2020_15_NYJ_LA  2020-12-20 16:05 ET Sam Darnold     Jared Goff                   0              0    -0.00478           0.882                       0.909          0.920   17.5     -3            -2.90  
+8 2019_13_WAS_CAR 2019-12-01 13:00 ET Dwayne Haskins  Kyle Allen                   1              0     0.162             0.876                       0.803          0.832   10.5     -8             5.08  
+
+Staleness / gap
+# A tibble: 3 × 8
+  group                    n mean_abs_model_minus_spread share_backup_start share_wk1_4 mean_days_cutoff_to_kickoff spread_abs_err model_abs_err
+  <chr>                <int>                       <dbl>              <dbl>       <dbl>                       <dbl>          <dbl>         <dbl>
+1 all other games       2209                        2.38              0.383       0.228                        2.51           9.66          10.0
+2 confident wrong          8                        4.71              0.625       0.125                        3             18.1           22.1
+3 top-10 margin misses    10                        2.78              0.7         0.4                          2.5           39.8           42.0
+
+Error decomposition
+# A tibble: 1 × 5
+      n mse_model mse_spread mse_model_vs_spread corr_err_model_spread
+  <int>     <dbl>      <dbl>               <dbl>                 <dbl>
+1  2227      172.       163.                9.25                 0.973
+
+PBP breakdown (home view)
+# A tibble: 18 × 21
+   game_id         half_home half_away final_home final_away margin_while_decided home_net_epa_early_down…¹ home_net_epa_early_d…² home_net_epa_late_down home_net_epa_other home_net_epa_sack home_net_epa_special…³ home_net_epa_turnover turnovers_home
+   <chr>               <dbl>     <dbl>      <dbl>      <dbl>                <dbl>                     <dbl>                  <dbl>                  <dbl>              <dbl>             <dbl>                  <dbl>                 <dbl>          <int>
+ 1 2020_13_NE_LAC          0        28          0         45                  -17                   -9.46                   -1.37                   -9.21             5.36              -6.06                -23.4                   -7.24               2
+ 2 2019_01_BAL_MIA        10        42         10         59                  -21                  -13.8                   -11.6                   -21.4              4.49              -2.87                  2.82                 -14.0                2
+ 3 2021_01_GB_NO          17         3         38          3                   21                    6.59                    3.70                   11.5              0                  1.49                  1.04                  15.6                0
+ 4 2023_03_DEN_MIA        35        13         70         20                   26                    7.67                   23.2                    12.2              0                  2.00                 -5.49                  14.5                0
+ 5 2023_15_LAC_LV         42         0         63         21                   21                   -6.75                    2.20                   16.5              0                 -0.132                 1.08                  33.0                1
+ 6 2018_01_NYJ_DET        10        17         17         48                  -10                    4.44                   -7.77                  -15.4              1.59               4.56                -14.3                  -15.8                5
+ 7 2022_11_DAL_MIN         3        23          3         40                  -10                   -5.87                    3.10                  -21.6              0                -10.1                  -7.68                  -5.70               1
+ 8 2022_16_DEN_LA         31         6         51         14                   16                    0.920                  -1.50                    4.75            -1.05               9.17                  3.08                  22.8                0
+ 9 2021_08_PHI_DET         0        17          6         44                  -21                   -2.36                  -10.9                    -2.61            -0.947            -12.7                  -4.36                  -8.66               1
+10 2018_10_BUF_NYJ         3        31         10         41                   -7                   -5.64                    0.223                 -23.2              0.532             -1.44                 -1.32                  -9.21               2
+11 2025_09_MIN_DET        14        17         24         27                   -3                   -3.86                   -7.47                   12.1              0                 -0.468                -5.23                   0.401              1
+12 2018_03_BUF_MIN         0        27          6         27                    3                  -12.0                     7.47                   -5.41            -0.947             -0.367                -5.98                 -13.8                3
+13 2023_06_SF_CLE          7        10         19         17                    0                    0.0449                 -0.735                   5.29            -0.0265             0.911                 6.47                  -8.70               2
+14 2025_09_CAR_GB          6         7         13         16                    0                    0.765                  -0.693                   4.48             0                 -1.76                 -0.143                 -5.22               2
+15 2024_08_BAL_CLE         6        10         29         24                    0                   -5.60                   -1.66                   11.0             -0.744              4.41                  6.52                  -4.21               1
+16 2019_05_IND_KC         10        13         13         19                    0                   -1.83                   -4.88                    2.54             1.46              -4.11                 -1.41                   2.75               1
+17 2020_15_NYJ_LA          3        13         20         23                    0                   -2.01                    4.97                   -9.18             1.00              -1.63                 -1.22                  -6.54               1
+18 2019_13_WAS_CAR        14        12         21         29                    6                    5.76                  -18.9                     7.30             0.947              0.417                -0.0225                -8.27               2
+# ℹ abbreviated names: ¹​home_net_epa_early_down_dropback, ²​home_net_epa_early_down_run, ³​home_net_epa_special_teams
+# ℹ 7 more variables: turnovers_away <int>, sacks_home <int>, sacks_away <int>, ed_db_epa_home <dbl>, ed_db_epa_away <dbl>, start_own_home <dbl>, start_own_away <dbl>
+
+Starter history
+# A tibble: 36 × 5
+   game_id         side  team  starter          prev8_starts                                                         
+   <chr>           <chr> <chr> <chr>            <chr>                                                                
+ 1 2020_13_NE_LAC  home  LAC   Justin Herbert   Justin Herbert 8                                                     
+ 2 2020_13_NE_LAC  away  NE    Cam Newton       Cam Newton 7; Brian Hoyer 1                                          
+ 3 2019_01_BAL_MIA home  MIA   Ryan Fitzpatrick Ryan Tannehill 6; Brock Osweiler 2                                   
+ 4 2019_01_BAL_MIA away  BAL   Lamar Jackson    Lamar Jackson 8                                                      
+ 5 2021_01_GB_NO   home  NO    Jameis Winston   Drew Brees 5; Taysom Hill 3                                          
+ 6 2021_01_GB_NO   away  GB    Aaron Rodgers    Aaron Rodgers 8                                                      
+ 7 2023_03_DEN_MIA home  MIA   Tua Tagovailoa   Tua Tagovailoa 5; Skylar Thompson 2; Teddy Bridgewater 1             
+ 8 2023_03_DEN_MIA away  DEN   Russell Wilson   Russell Wilson 7; Brett Rypien 1                                     
+ 9 2023_15_LAC_LV  home  LV    Aidan O'Connell  Aidan O'Connell 5; Jimmy Garoppolo 2; Brian Hoyer 1                  
+10 2023_15_LAC_LV  away  LAC   Easton Stick     Justin Herbert 8                                                     
+11 2018_01_NYJ_DET home  DET   Matthew Stafford Matthew Stafford 8                                                   
+12 2018_01_NYJ_DET away  NYJ   Sam Darnold      Josh McCown 5; Bryce Petty 3                                         
+13 2022_11_DAL_MIN home  MIN   Kirk Cousins     Kirk Cousins 8                                                       
+14 2022_11_DAL_MIN away  DAL   Dak Prescott     Cooper Rush 5; Dak Prescott 3                                        
+15 2022_16_DEN_LA  home  LA    Baker Mayfield   Matthew Stafford 3; Baker Mayfield 2; John Wolford 2; Bryce Perkins 1
+16 2022_16_DEN_LA  away  DEN   Russell Wilson   Russell Wilson 6; Brett Rypien 2                                     
+17 2021_08_PHI_DET home  DET   Jared Goff       Jared Goff 7; Matthew Stafford 1                                     
+18 2021_08_PHI_DET away  PHI   Jalen Hurts      Jalen Hurts 8                                                        
+19 2018_10_BUF_NYJ home  NYJ   Josh McCown      Sam Darnold 8                                                        
+20 2018_10_BUF_NYJ away  BUF   Matt Barkley     Josh Allen 5; Derek Anderson 2; Nathan Peterman 1                    
+21 2025_09_MIN_DET home  DET   Jared Goff       Jared Goff 8                                                         
+22 2025_09_MIN_DET away  MIN   J.J. McCarthy    Carson Wentz 5; J.J. McCarthy 2; Sam Darnold 1                       
+23 2018_03_BUF_MIN home  MIN   Kirk Cousins     Case Keenum 6; Kirk Cousins 2                                        
+24 2018_03_BUF_MIN away  BUF   Josh Allen       Tyrod Taylor 5; Nathan Peterman 2; Josh Allen 1                      
+25 2023_06_SF_CLE  home  CLE   Phillip Walker   Deshaun Watson 7; Dorian Thompson-Robinson 1                         
+26 2023_06_SF_CLE  away  SF    Brock Purdy      Brock Purdy 8                                                        
+27 2025_09_CAR_GB  home  GB    Jordan Love      Jordan Love 8                                                        
+28 2025_09_CAR_GB  away  CAR   Bryce Young      Bryce Young 8                                                        
+29 2024_08_BAL_CLE home  CLE   Jameis Winston   Deshaun Watson 7; Joe Flacco 1                                       
+30 2024_08_BAL_CLE away  BAL   Lamar Jackson    Lamar Jackson 8                                                      
+31 2019_05_IND_KC  home  KC    Patrick Mahomes  Patrick Mahomes 8                                                    
+32 2019_05_IND_KC  away  IND   Jacoby Brissett  Andrew Luck 4; Jacoby Brissett 4                                     
+33 2020_15_NYJ_LA  home  LA    Jared Goff       Jared Goff 8                                                         
+34 2020_15_NYJ_LA  away  NYJ   Sam Darnold      Sam Darnold 5; Joe Flacco 3                                          
+35 2019_13_WAS_CAR home  CAR   Kyle Allen       Kyle Allen 6; Cam Newton 2                                           
+36 2019_13_WAS_CAR away  WAS   Dwayne Haskins   Case Keenum 4; Dwayne Haskins 3; Colt McCoy 1                        
+
+Big special-teams plays
+# A tibble: 25 × 5
+   game_id           qtr posteam   epa desc                                                                                                                                          
+   <chr>           <dbl> <chr>   <dbl> <chr>                                                                                                                                         
+ 1 2020_13_NE_LAC      1 LAC     -3.52 "(1:30) 4-M.Badgley 46 yard field goal is No Good, Wide Right, Center-45-C.Mazza, Holder-1-T.Long."                                           
+ 2 2020_13_NE_LAC      2 LAC     -5.21 "(14:18) 1-T.Long punts 49 yards to NE 30, Center-45-C.Mazza. 80-G.Olszewski for 70 yards, TOUCHDOWN."                                        
+ 3 2020_13_NE_LAC      2 LAC     -8.67 "(:03) 4-M.Badgley 58 yard field goal is BLOCKED (22-Co.Davis), Center-45-C.Mazza, Holder-1-T.Long, RECOVERED by NE-32-D.McCourty at LAC 44. "
+ 4 2020_13_NE_LAC      4 LAC     -3.44 "(13:44) 1-T.Long punts 58 yards to NE 22, Center-45-C.Mazza. 80-G.Olszewski ran ob at LAC 17 for 61 yards (1-T.Long)."                       
+ 5 2020_15_NYJ_LA      2 LA      -3.54 "(14:20) 6-J.Hekker punt is BLOCKED by 49-J.Hassell, Center-44-J.McQuaide, RECOVERED by NYJ-38-L.Jackson at LA 27."                           
+ 6 2020_15_NYJ_LA      4 NYJ     -2.07 "(5:47) 7-B.Mann punts 50 yards to LA 23, Center-42-T.Hennessy. 14-N.Webster to NYJ 43 for 34 yards (7-B.Mann)."                              
+ 7 2019_01_BAL_MIA     2 MIA      2.26 "(10:43) (Field Goal formation) 7-J.Sanders 54 yard field goal is GOOD, Center-46-T.Pepper, Holder-2-M.Haack."                                
+ 8 2019_13_WAS_CAR     2 WAS     -2.02 "(:10) 3-D.Hopkins 49 yard field goal is BLOCKED (77-K.Love), Center-57-N.Sundberg, Holder-5-T.Way, recovered by WAS-72-D.Penn at CAR 32. 72-"
+ 9 2019_13_WAS_CAR     4 WAS     -2.72 "(Onside Kick formation) 5-M.Palardy kicks onside 13 yards from CAR 35 to CAR 48. RECOVERED by CAR-56-J.Carter."                              
+10 2021_08_PHI_DET     1 DET     -3.45 "(8:41) 4-A.Seibert 47 yard field goal is No Good, Wide Left, Center-47-S.Daly, Holder-3-J.Fox."                                              
+11 2023_03_DEN_MIA     4 DEN      5.96 "7-J.Sanders kicks 64 yards from MIA 35 to DEN 1. 19-M.Mims for 99 yards, TOUCHDOWN."                                                         
+12 2023_06_SF_CLE      1 SF      -3.40 "(6:55) 4-J.Moody 54 yard field goal is No Good, Wide Left, Center-46-T.Pepper, Holder-18-M.Wishnowsky."                                      
+13 2023_06_SF_CLE      1 CLE     -2.72 "(3:55) 7-D.Hopkins 47 yard field goal is No Good, Wide Left, Center-47-C.Hughlett, Holder-13-C.Bojorquez."                                   
+14 2023_06_SF_CLE      4 SF      -2.50 "(:09) 4-J.Moody 41 yard field goal is No Good, Wide Right, Center-46-T.Pepper, Holder-18-M.Wishnowsky. PENALTY on CLE, Unsportsmanlike Condu"
+15 2023_15_LAC_LV      4 LV      -2.32 "(7:10) 6-A.Cole punts 51 yards to LAC 17, Center-50-J.Bobenmoyer. 12-D.Davis for 83 yards, TOUCHDOWN NULLIFIED by Penalty. PENALTY on LAC-84"
+16 2018_01_NYJ_DET     1 DET     -2.12 "(7:09) 6-S.Martin punts 55 yards to NYJ 25, Center-48-D.Muhlbach. 19-A.Roberts to DET 32 for 43 yards (6-S.Martin, 32-T.Wilson)."            
+17 2018_01_NYJ_DET     2 DET     -3.56 "(9:28) 5-M.Prater 55 yard field goal is No Good, Short, Center-48-D.Muhlbach, Holder-6-S.Martin."                                            
+18 2018_01_NYJ_DET     3 DET     -5.75 "(7:20) 6-S.Martin punts 52 yards to NYJ 22, Center-48-D.Muhlbach. 19-A.Roberts for 78 yards, TOUCHDOWN. The Replay Official reviewed the run"
+19 2018_01_NYJ_DET     3 DET     -3.51 "(1:51) 5-M.Prater 44 yard field goal is No Good, Wide Right, Center-48-D.Muhlbach, Holder-6-S.Martin."                                       
+20 2018_10_BUF_NYJ     2 BUF      2.22 "(13:57) 4-S.Hauschka 54 yard field goal is GOOD, Center-69-R.Ferguson, Holder-6-C.Schmidt."                                                  
+21 2022_16_DEN_LA      1 LA       2.06 "(8:31) 8-M.Gay 55 yard field goal is GOOD, Center-42-M.Orzech, Holder-11-R.Dixon."                                                           
+22 2025_09_CAR_GB      3 GB      -3.38 "(10:38) 17-B.McManus 43 yard field goal is No Good, Wide Left, Center-42-M.Orzech, Holder-19-D.Whelan."                                      
+23 2025_09_MIN_DET     1 MIN      2.59 "39-J.Bates kicks 62 yards from DET 35 to MIN 3. 4-M.Price to DET 36 for 61 yards (25-J.Saylors; 39-J.Bates)."                                
+24 2025_09_MIN_DET     4 DET     -6.15 "(6:29) 39-J.Bates 45 yard field goal is BLOCKED (50-L.Rodriguez), Center-49-H.Hatten, Holder-3-J.Fox, RECOVERED by MIN-2-I.Rodgers at MIN 33"
+25 2024_08_BAL_CLE     4 BAL     -3.47 "(13:03) 9-J.Tucker 50 yard field goal is No Good, Wide Left, Center-46-N.Moore, Holder-11-J.Stout."                                          

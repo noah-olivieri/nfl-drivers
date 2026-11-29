@@ -1,0 +1,160 @@
+results.rds created 2026-10-20 11:30:39 code 9aa3b116ea905cb9661616aa75dace10ee0a7d74 dirty FALSE 
+QB-001 reproduction 2015-2023: 0.223733 0.222079 n = 2458 
+Repo d_rmse full->full_qb (2018-2026wk6): -0.0681 [ -0.1280 -0.0113 ]  mine: -0.0681 [ -0.1280 -0.0113 ]
+Common 2018-2023 sample: 1657 of 1657 games
+
+Table A (2018-2025)
+# A tibble: 10 × 8
+   model             n_games n_ties   mae  rmse brier log_loss accuracy
+   <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
+ 1 closing_moneyline    2227      8 NA     NA   0.210    0.609    0.664
+ 2 closing_spread       2227      8  9.83  12.8 0.210    0.609    0.662
+ 3 market               2227      8  9.89  12.8 0.211    0.612    0.663
+ 4 market_qb            2227      8  9.90  12.8 0.212    0.612    0.662
+ 5 full_qb              2227      8 10.2   13.1 0.220    0.632    0.639
+ 6 full                 2227      8 10.2   13.2 0.222    0.636    0.629
+ 7 full_qb_rolling      2227      8 10.2   13.1 0.221    0.634    0.635
+ 8 full_rolling         2227      8 10.3   13.3 0.225    0.641    0.624
+ 9 base                 2227      8 11.0   14.3 0.248    0.691    0.543
+10 prior_games          2227      8 11.0   14.3 0.248    0.690    0.544
+
+Table A common 2018-2023
+# A tibble: 12 × 8
+   model             n_games n_ties   mae  rmse brier log_loss accuracy
+   <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
+ 1 closing_moneyline    1657      7 NA     NA   0.212    0.613    0.657
+ 2 closing_spread       1657      7  9.88  12.8 0.211    0.613    0.655
+ 3 market               1657      7  9.95  12.9 0.213    0.616    0.658
+ 4 market_qb            1657      7  9.97  12.9 0.213    0.616    0.658
+ 5 full_qb              1657      7 10.2   13.2 0.221    0.634    0.637
+ 6 full                 1657      7 10.3   13.3 0.223    0.639    0.629
+ 7 full_qb_rolling      1657      7 10.3   13.3 0.222    0.637    0.634
+ 8 full_rolling         1657      7 10.3   13.3 0.226    0.643    0.621
+ 9 qb001                1657      7 NA     NA   0.224    0.641    0.635
+10 elo                  1657      7 NA     NA   0.226    0.645    0.624
+11 base                 1657      7 11.0   14.3 0.247    0.690    0.548
+12 prior_games          1657      7 11.0   14.3 0.247    0.690    0.545
+
+By game type
+# A tibble: 20 × 9
+   model             type     n_games n_ties   mae  rmse brier log_loss accuracy
+   <chr>             <chr>      <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
+ 1 base              playoffs     100      0 10.3   13.0 0.242    0.678    0.61 
+ 2 base              regular     2127      8 11.1   14.3 0.248    0.692    0.540
+ 3 closing_moneyline playoffs     100      0 NA     NA   0.213    0.613    0.62 
+ 4 closing_moneyline regular     2127      8 NA     NA   0.210    0.609    0.666
+ 5 closing_spread    playoffs     100      0  9.50  12.3 0.215    0.616    0.62 
+ 6 closing_spread    regular     2127      8  9.84  12.8 0.210    0.609    0.664
+ 7 full              playoffs     100      0  9.56  12.4 0.220    0.629    0.66 
+ 8 full              regular     2127      8 10.3   13.2 0.222    0.636    0.627
+ 9 full_qb           playoffs     100      0  9.58  12.5 0.218    0.625    0.66 
+10 full_qb           regular     2127      8 10.2   13.1 0.220    0.632    0.638
+11 full_qb_rolling   playoffs     100      0  9.56  12.4 0.217    0.622    0.66 
+12 full_qb_rolling   regular     2127      8 10.3   13.2 0.221    0.634    0.633
+13 full_rolling      playoffs     100      0  9.65  12.6 0.229    0.650    0.64 
+14 full_rolling      regular     2127      8 10.3   13.3 0.225    0.641    0.623
+15 market            playoffs     100      0  9.53  12.5 0.219    0.624    0.63 
+16 market            regular     2127      8  9.91  12.8 0.211    0.611    0.665
+17 market_qb         playoffs     100      0  9.55  12.5 0.219    0.624    0.63 
+18 market_qb         regular     2127      8  9.92  12.8 0.211    0.612    0.664
+19 prior_games       playoffs     100      0 10.3   12.9 0.240    0.672    0.62 
+20 prior_games       regular     2127      8 11.1   14.3 0.248    0.691    0.540
+
+Paired
+# A tibble: 13 × 16
+   model_a           model_b        sample           n_games    d_brier d_brier_lo d_brier_hi      d_ll   d_ll_lo   d_ll_hi     d_ae  d_ae_lo  d_ae_hi   d_rmse d_rmse_lo d_rmse_hi
+   <chr>             <chr>          <chr>              <int>      <dbl>      <dbl>      <dbl>     <dbl>     <dbl>     <dbl>    <dbl>    <dbl>    <dbl>    <dbl>     <dbl>     <dbl>
+ 1 full              full_qb        2018-2025           2227 -0.00192   -0.00344    -0.000407 -0.00422  -0.00772  -0.000831 -0.0496  -0.0981   0.00201 -0.0656    -0.123   -0.00786
+ 2 market            market_qb      2018-2025           2227  0.0000893 -0.000326    0.000484  0.000197 -0.000757  0.00112   0.0114  -0.00430  0.0277   0.00712   -0.0102   0.0241 
+ 3 closing_spread    market         2018-2025           2227  0.00139   -0.000156    0.00293   0.00282  -0.000670  0.00629   0.0625   0.00816  0.113    0.0396    -0.0189   0.0956 
+ 4 closing_spread    market_qb      2018-2025           2227  0.00148   -0.0000789   0.00309   0.00302  -0.000655  0.00665   0.0739   0.0156   0.128    0.0468    -0.0166   0.109  
+ 5 closing_moneyline closing_spread 2018-2025           2227 -0.0000685 -0.000863    0.000719 -0.000356 -0.00233   0.00165  NA       NA       NA       NA         NA       NA      
+ 6 closing_moneyline full_qb        2018-2025           2227  0.00990    0.00651     0.0133    0.0223    0.0144    0.0299   NA       NA       NA       NA         NA       NA      
+ 7 base              full           2018-2025           2227 -0.0262    -0.0328     -0.0197   -0.0551   -0.0696   -0.0408   -0.778   -0.985   -0.582   -1.10      -1.33    -0.875  
+ 8 prior_games       base           2018-2025           2227  0.000458  -0.000505    0.00144   0.000939 -0.00102   0.00293   0.00227 -0.0239   0.0277   0.00979   -0.0148   0.0351 
+ 9 full_qb           market_qb      2018-2025           2227 -0.00849   -0.0113     -0.00564  -0.0197   -0.0261   -0.0132   -0.294   -0.397   -0.193   -0.310     -0.417   -0.202  
+10 elo               qb001          2018-2023 common    1657 -0.00203   -0.00372    -0.000394 -0.00471  -0.00863  -0.000816 NA       NA       NA       NA         NA       NA      
+11 qb001             full_qb        2018-2023 common    1657 -0.00248   -0.00633     0.00146  -0.00624  -0.0151    0.00299  NA       NA       NA       NA         NA       NA      
+12 closing_moneyline qb001          2018-2023 common    1657  0.0120     0.00814     0.0158    0.0274    0.0186    0.0363   NA       NA       NA       NA         NA       NA      
+13 elo               full           2018-2023 common    1657 -0.00269   -0.00693     0.00147  -0.00684  -0.0166    0.00280  NA       NA       NA       NA         NA       NA      
+
+By season
+# A tibble: 22 × 11
+   model_a model_b   sample n_games    d_brier d_brier_lo d_brier_hi      d_ll     d_ae  d_ae_lo d_ae_hi
+   <chr>   <chr>     <chr>    <int>      <dbl>      <dbl>      <dbl>     <dbl>    <dbl>    <dbl>   <dbl>
+ 1 full    full_qb   2018       267 -0.000801   -0.00452    0.00279  -0.000686  0.0134  -0.150    0.159 
+ 2 full    full_qb   2019       267 -0.00429    -0.00775   -0.000836 -0.00875  -0.0939  -0.207    0.0307
+ 3 full    full_qb   2020       269 -0.000602   -0.00588    0.00488  -0.000917 -0.0511  -0.222    0.119 
+ 4 full    full_qb   2021       285 -0.00251    -0.00630    0.00169  -0.00644  -0.104   -0.251    0.0480
+ 5 full    full_qb   2022       284 -0.00118    -0.00419    0.00201  -0.00450   0.0525  -0.0369   0.145 
+ 6 full    full_qb   2023       285 -0.00157    -0.00635    0.00341  -0.00332  -0.0485  -0.186    0.0931
+ 7 full    full_qb   2024       285 -0.00138    -0.00622    0.00337  -0.00391   0.00701 -0.147    0.159 
+ 8 full    full_qb   2025       285 -0.00301    -0.00794    0.00220  -0.00509  -0.170   -0.335   -0.0139
+ 9 market  market_qb 2018       267  0.0000414  -0.00122    0.00128   0.000528  0.0201  -0.0442   0.0851
+10 market  market_qb 2019       267 -0.000662   -0.00140    0.000198 -0.00160   0.00112 -0.0454   0.0441
+11 market  market_qb 2020       269  0.000597   -0.00113    0.00238   0.00176   0.0167  -0.0388   0.0695
+12 market  market_qb 2021       285  0.0000106  -0.00101    0.00117  -0.000463  0.0187  -0.0351   0.0711
+13 market  market_qb 2022       284  0.000128   -0.000818   0.000968 -0.000104  0.0378   0.00640  0.0670
+14 market  market_qb 2023       285  0.000284   -0.000917   0.00153   0.000849  0.00381 -0.0265   0.0330
+15 market  market_qb 2024       285  0.000209   -0.000987   0.00135   0.000362 -0.00182 -0.0326   0.0295
+16 market  market_qb 2025       285  0.0000843  -0.000822   0.00109   0.000242 -0.00528 -0.0376   0.0305
+17 elo     qb001     2018       267 -0.00150    -0.00688    0.00374  -0.00324  NA       NA       NA     
+18 elo     qb001     2019       267 -0.00277    -0.00604    0.000615 -0.00800  NA       NA       NA     
+19 elo     qb001     2020       269 -0.00128    -0.00472    0.00252  -0.00251  NA       NA       NA     
+20 elo     qb001     2021       285 -0.00418    -0.00727   -0.000783 -0.00951  NA       NA       NA     
+21 elo     qb001     2022       284 -0.00259    -0.00725    0.00209  -0.00586  NA       NA       NA     
+22 elo     qb001     2023       285  0.000160   -0.00377    0.00428   0.000847 NA       NA       NA     
+
+By week band
+# A tibble: 15 × 11
+   model_a model_b   sample   n_games   d_brier d_brier_lo d_brier_hi      d_ll      d_ae  d_ae_lo d_ae_hi
+   <chr>   <chr>     <chr>      <int>     <dbl>      <dbl>      <dbl>     <dbl>     <dbl>    <dbl>   <dbl>
+ 1 full    full_qb   wk 1-4       509 -0.00211   -0.00567   0.00146   -0.00589  -0.100    -0.219    0.0163
+ 2 full    full_qb   wk 5-9       574  0.000131  -0.00237   0.00263    0.00141   0.0346   -0.0528   0.123 
+ 3 full    full_qb   wk 10-13     464 -0.00118   -0.00448   0.00229   -0.00285  -0.0582   -0.159    0.0485
+ 4 full    full_qb   wk 14-18     580 -0.00440   -0.00753  -0.00106   -0.00949  -0.0938   -0.202    0.0218
+ 5 full    full_qb   playoffs     100 -0.00177   -0.00534   0.00189   -0.00374   0.0216   -0.107    0.161 
+ 6 market  market_qb wk 1-4       509  0.000203  -0.000763  0.00122    0.000377  0.0144   -0.0258   0.0569
+ 7 market  market_qb wk 5-9       574  0.000343  -0.000464  0.00118    0.000856  0.0203   -0.00937  0.0501
+ 8 market  market_qb wk 10-13     464  0.000115  -0.000832  0.00102    0.000327  0.000623 -0.0337   0.0348
+ 9 market  market_qb wk 14-18     580 -0.000226  -0.000909  0.000522  -0.000605  0.00630  -0.0183   0.0326
+10 market  market_qb playoffs     100 -0.000237  -0.00132   0.000889  -0.000459  0.0239   -0.0137   0.0620
+11 elo     qb001     wk 1-4       381  0.000120  -0.00481   0.00506    0.000107 NA        NA       NA     
+12 elo     qb001     wk 5-9       429 -0.00145   -0.00384   0.000821  -0.00386  NA        NA       NA     
+13 elo     qb001     wk 10-13     348 -0.00250   -0.00508  -0.0000984 -0.00529  NA        NA       NA     
+14 elo     qb001     wk 14-18     425 -0.00480   -0.00822  -0.00147   -0.0108   NA        NA       NA     
+15 elo     qb001     playoffs      74  0.00165   -0.000240  0.00449    0.00341  NA        NA       NA     
+
+By QB change
+# A tibble: 14 × 13
+   model_a           model_b   sample          n_games    d_brier d_brier_lo d_brier_hi      d_ll   d_ll_lo   d_ll_hi     d_ae  d_ae_lo d_ae_hi
+   <chr>             <chr>     <chr>             <int>      <dbl>      <dbl>      <dbl>     <dbl>     <dbl>     <dbl>    <dbl>    <dbl>   <dbl>
+ 1 full              full_qb   QB-change games     950 -0.00369    -0.00717   -0.000423 -0.00806  -0.0161   -0.000272 -0.0817  -0.203    0.0301
+ 2 full              full_qb   other games        1277 -0.000598   -0.00170    0.000549 -0.00136  -0.00383   0.00127  -0.0257  -0.0636   0.0132
+ 3 full              full_qb   backup start        857 -0.00398    -0.00762   -0.000641 -0.00889  -0.0174   -0.00106  -0.0865  -0.204    0.0328
+ 4 market            market_qb QB-change games     950  0.000263   -0.000610   0.00109   0.000647 -0.00139   0.00267   0.0233  -0.0106   0.0566
+ 5 market            market_qb other games        1277 -0.0000397  -0.000352   0.000279 -0.000138 -0.000833  0.000600  0.00252 -0.00935  0.0139
+ 6 market            market_qb backup start        857  0.000291   -0.000642   0.00111   0.000681 -0.00148   0.00265   0.0254  -0.0117   0.0623
+ 7 closing_moneyline full_qb   QB-change games     950  0.0124      0.00717    0.0176    0.0297    0.0177    0.0418   NA       NA       NA     
+ 8 closing_moneyline full_qb   other games        1277  0.00801     0.00351    0.0123    0.0168    0.00727   0.0263   NA       NA       NA     
+ 9 closing_moneyline full_qb   backup start        857  0.0129      0.00730    0.0182    0.0304    0.0177    0.0429   NA       NA       NA     
+10 closing_moneyline full      QB-change games     950  0.0161      0.0101     0.0220    0.0378    0.0240    0.0508   NA       NA       NA     
+11 closing_moneyline full      other games        1277  0.00861     0.00418    0.0129    0.0182    0.00864   0.0275   NA       NA       NA     
+12 closing_moneyline full      backup start        857  0.0168      0.0104     0.0233    0.0393    0.0246    0.0536   NA       NA       NA     
+13 elo               qb001     QB-change games     696 -0.00496    -0.00899   -0.000899 -0.0115   -0.0207   -0.00203  NA       NA       NA     
+14 elo               qb001     other games         961  0.0000872   0          0.000270  0.000185  0         0.000574 NA       NA       NA     
+
+2026 wk1-6 walk-forward
+# A tibble: 10 × 8
+   model             n_games n_ties   mae  rmse brier log_loss accuracy
+   <chr>               <int>  <int> <dbl> <dbl> <dbl>    <dbl>    <dbl>
+ 1 base                   93      1  9.72  12.4 0.246    0.691    0.543
+ 2 closing_moneyline      93      1 NA     NA   0.231    0.662    0.620
+ 3 closing_spread         93      1  9.31  11.8 0.231    0.662    0.630
+ 4 full                   93      1  9.93  12.4 0.239    0.677    0.620
+ 5 full_qb                93      1  9.74  12.3 0.231    0.659    0.641
+ 6 full_qb_rolling        93      1  9.90  12.4 0.236    0.670    0.630
+ 7 full_rolling           93      1  9.80  12.6 0.244    0.689    0.554
+ 8 market                 93      1  9.45  11.9 0.232    0.667    0.609
+ 9 market_qb              93      1  9.42  11.9 0.231    0.664    0.620
+10 prior_games            93      1  9.82  12.5 0.249    0.697    0.511

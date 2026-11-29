@@ -1,0 +1,2 @@
+check,g2_temp_if_playoff_30F,g2_temp_if_playoff_90F,uses_later_games
+g2 (week 2) filled temp when only the later playoff game's temp changes,65,75,TRUE

@@ -1,0 +1,7 @@
+mutation,test_file,failed_untouched,failed_broken,failed_restored,tests,caught
+team ratings: plays before the week cutoff -> before cutoff + 7 days,test-team_strength.R,0,1,0,7,TRUE
+walk-forward: train on seasons < test season -> <=,test-validate.R,0,2,0,15,TRUE
+scaler: training rows only -> training + test rows,test-models.R,0,0,0,7,FALSE
+QB ratings: dropbacks before the cutoff -> before cutoff + 7 days,test-qb_strength.R,0,3,0,25,TRUE
+team QB mix: plays before the cutoff -> before cutoff + 7 days,test-qb_strength.R,0,2,0,25,TRUE
+rating tuning: ratings for 2010-2017 only -> every season in the schedule,test-rolling_tuning.R,0,1,0,4,TRUE

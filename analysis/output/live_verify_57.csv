@@ -1,0 +1,9 @@
+series,n,brier,set
+elo,57,0.2327223153051187,each series' own games
+home_rate,57,0.25415589690226026,each series' own games
+kalshi_mid_t24,57,0.21832456140350878,each series' own games
+polymarket_mid_t24,53,0.2080444870283019,each series' own games
+elo,53,0.22810202545314465,games with a Polymarket quote
+home_rate,53,0.2517285131364401,games with a Polymarket quote
+kalshi_mid_t24,53,0.2088490566037736,games with a Polymarket quote
+polymarket_mid_t24,53,0.2080444870283019,games with a Polymarket quote
